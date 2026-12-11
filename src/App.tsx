@@ -1,36 +1,14 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { Routes, Route, Navigate } from 'react-router-dom'
 import Login from './pages/auth/Login'
-import Register from './pages/auth/Register'
 import ProtectedRoute from './components/ProtectedRoute'
 import RoleRoute from './components/RoleRoute'
-import AppShell from './components/layout/AppShell'
 import { adminNavItems } from './navigation/adminNav'
 import { agentNavItems } from './navigation/agentNav'
 import { userNavItems } from './navigation/userNav'
 import useAuthStore from './store/authStore'
 import { getMeApi } from './api/user'
-import UserTicket from './pages/user/UserTicket'
-import AgentTicket from './pages/agent/AgentTicket'
-import AdminTicket from './pages/admin/AdminTicket'
 import { Toaster } from "react-hot-toast"
-import EscalatedTickets from './pages/agent/EscalatedTickets'
-import NotFound from './pages/NotFound'
-import Profile from './pages/shared/Profile'
-import AdminTicketList from './pages/admin/AdminTicketList'
-import AgentTicketList from './pages/agent/AgentTicketList'
-import AvailableTickets from './pages/agent/AvailableTickets'
-import AdminCategory from './pages/admin/AdminCategory'
-import Invitations from './pages/admin/Invitations'
-import InviteRegister from './pages/auth/InviteRegister'
-import AdminAgents from './pages/admin/AdminAgents';
-import AdminEndUsers from './pages/admin/AdminEndUsers';
-import AdminUserDetail from './pages/admin/AdminUserDetail';
-import ResetPassword from './pages/auth/ResetPassword'
-import ForgotPassword from './pages/auth/ForgetPassword'
-import AdminFaqs from './pages/admin/AdminFaqs'
-import Faqs from './pages/shared/Faqs'
-import UserTickets from './pages/user/UserTickets'
 import api from './api/axios'
 import LevelRoute from './components/LevelRoute'
 import Spinner from './components/Spinner'
@@ -38,6 +16,28 @@ import Spinner from './components/Spinner'
 const UserDashboard = lazy(() => import('./pages/user/Dashboard'));
 const AgentDashboard = lazy(() => import('./pages/agent/Dashboard'));
 const AdminDashboard = lazy(() => import('./pages/admin/Dashboard'));
+const AppShell = lazy(() => import('./components/layout/AppShell'))
+const Register = lazy(() => import('./pages/auth/Register'))
+const InviteRegister = lazy(() => import('./pages/auth/InviteRegister'))
+const ResetPassword = lazy(() => import('./pages/auth/ResetPassword'))
+const ForgotPassword = lazy(() => import('./pages/auth/ForgetPassword'))
+const NotFound = lazy(() => import('./pages/NotFound'))
+const Profile = lazy(() => import('./pages/shared/Profile'))
+const Faqs = lazy(() => import('./pages/shared/Faqs'))
+const UserTicket = lazy(() => import('./pages/user/UserTicket'))
+const UserTickets = lazy(() => import('./pages/user/UserTickets'))
+const AgentTicket = lazy(() => import('./pages/agent/AgentTicket'))
+const AgentTicketList = lazy(() => import('./pages/agent/AgentTicketList'))
+const AvailableTickets = lazy(() => import('./pages/agent/AvailableTickets'))
+const EscalatedTickets = lazy(() => import('./pages/agent/EscalatedTickets'))
+const AdminTicket = lazy(() => import('./pages/admin/AdminTicket'))
+const AdminTicketList = lazy(() => import('./pages/admin/AdminTicketList'))
+const AdminCategory = lazy(() => import('./pages/admin/AdminCategory'))
+const Invitations = lazy(() => import('./pages/admin/Invitations'))
+const AdminAgents = lazy(() => import('./pages/admin/AdminAgents'))
+const AdminEndUsers = lazy(() => import('./pages/admin/AdminEndUsers'))
+const AdminUserDetail = lazy(() => import('./pages/admin/AdminUserDetail'))
+const AdminFaqs = lazy(() => import('./pages/admin/AdminFaqs'))
 
 function App() {
   const setUser = useAuthStore((state) => state.setUser)
