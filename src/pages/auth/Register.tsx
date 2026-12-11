@@ -59,7 +59,7 @@ function Register() {
             <div className="login-blob-1" />
             <div className="login-blob-2" />
             <div className="login-card register-card">
-                <img src="/LogoArancioneVerde.png" alt="Mirivo" className="login-logo-img" />
+                <img src="/mirivo-logo-180.webp" alt="Mirivo" className="login-logo-img" />
                 <h2>{t('auth.register_title')}</h2>
                 <form className="login-form login-form-grid" onSubmit={handleSubmit}>
                     <div>

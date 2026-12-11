@@ -51,7 +51,7 @@ function ForgotPassword() {
       <div className="login-blob-1" />
       <div className="login-blob-2" />
       <div className="login-card">
-        <img src="/LogoArancioneVerde.png" alt="Mirivo" className="login-logo-img" />
+        <img src="/mirivo-logo-180.webp" alt="Mirivo" className="login-logo-img" />
 
         {submitted ? (
           <>
