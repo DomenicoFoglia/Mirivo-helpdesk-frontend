@@ -49,13 +49,13 @@ function Login() {
     }
 
     return (
-        <div className="login-page">
+        <main className="login-page">
             <LanguageSwitcher />
             <div className="login-blob-1" />
             <div className="login-blob-2" />
             <div className="login-card">
                 <img src="/mirivo-logo-180.webp" alt="Mirivo" className="login-logo-img" />
-                <h2>{t('auth.login_title')}</h2>
+                <h1>{t('auth.login_title')}</h1>
                 <form className="login-form" onSubmit={handleSubmit}>
                     <div className="login-input-wrapper">
                         <span><Mail size={16} /></span>
@@ -112,7 +112,7 @@ function Login() {
                     {t('auth.no_account')} <Link to="/register">{t('auth.sign_up')}</Link>
                 </footer>
             </div>
-        </div>
+        </main>
     )
 }
 

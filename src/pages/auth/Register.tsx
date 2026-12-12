@@ -54,13 +54,13 @@ function Register() {
     }
 
     return (
-        <div className="login-page">
+        <main className="login-page">
             <LanguageSwitcher />
             <div className="login-blob-1" />
             <div className="login-blob-2" />
             <div className="login-card register-card">
                 <img src="/mirivo-logo-180.webp" alt="Mirivo" className="login-logo-img" />
-                <h2>{t('auth.register_title')}</h2>
+                <h1>{t('auth.register_title')}</h1>
                 <form className="login-form login-form-grid" onSubmit={handleSubmit}>
                     <div>
                         <div className="login-input-wrapper">
@@ -173,7 +173,7 @@ function Register() {
                     {t('auth.have_account')} <Link to="/login">{t('auth.sign_in')}</Link>
                 </footer>
             </div>
-        </div>
+        </main>
     )
 }
 

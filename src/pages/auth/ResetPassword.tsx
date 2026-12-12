@@ -38,7 +38,7 @@ function ResetPassword() {
                 <div className="login-blob-2" />
                 <div className="login-card">
                     <div className="login-logo">M</div>
-                    <h2>{t('auth.reset_link_invalid_title')}</h2>
+                    <h1>{t('auth.reset_link_invalid_title')}</h1>
                     <p style={{ color: 'rgb(255 255 255 / 60%)', fontSize: 14, marginBottom: 24 }}>
                         {t('auth.reset_link_invalid_desc')}
                     </p>
@@ -89,14 +89,14 @@ function ResetPassword() {
     };
 
     return (
-        <div className="login-page">
+        <main className="login-page">
             <LanguageSwitcher />
             <div className="login-blob-1" />
             <div className="login-blob-2" />
 
             <div className="login-card">
                 <img src="/mirivo-logo-180.webp" alt="Mirivo" className="login-logo-img" />
-                <h2>{t('auth.reset_title')}</h2>
+                <h1>{t('auth.reset_title')}</h1>
 
                 <p style={{ color: 'rgb(255 255 255 / 60%)', fontSize: 14, marginBottom: 24 }}>
                     {t('auth.reset_subtitle')}<br />
@@ -179,7 +179,7 @@ function ResetPassword() {
                     <Link to="/login">{t('auth.back_to_login')}</Link>
                 </footer>
             </div>
-        </div>
+        </main>
     );
 }
 

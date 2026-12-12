@@ -8,7 +8,7 @@ function NotFound() {
     const { user } = useAuthStore()
 
     return (
-        <div className="notfound-container">
+        <main className="notfound-container">
             <div className="notfound-content">
                 <h1 className="notfound-code">404</h1>
                 <h2 className="notfound-title">Pagina non trovata</h2>
@@ -28,7 +28,7 @@ function NotFound() {
                     )}
                 </div>
             </div>
-        </div>
+        </main>
     )
 }
 

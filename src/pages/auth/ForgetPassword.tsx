@@ -46,7 +46,7 @@ function ForgotPassword() {
   };
 
   return (
-    <div className="login-page">
+    <main className="login-page">
       <LanguageSwitcher />
       <div className="login-blob-1" />
       <div className="login-blob-2" />
@@ -58,7 +58,7 @@ function ForgotPassword() {
             <div className="forgot-icon-success">
               <MailCheck size={36} />
             </div>
-            <h2>{t('auth.forgot_check_email_title')}</h2>
+            <h1>{t('auth.forgot_check_email_title')}</h1>
             <p className="login-subtitle">
               {t('auth.forgot_check_email_desc')}
             </p>
@@ -68,7 +68,7 @@ function ForgotPassword() {
           </>
         ) : (
           <>
-            <h2>{t('auth.forgot_title')}</h2>
+            <h1>{t('auth.forgot_title')}</h1>
             <p className="login-subtitle">
               {t('auth.forgot_subtitle')}
             </p>
@@ -95,7 +95,7 @@ function ForgotPassword() {
           </>
         )}
       </div>
-    </div>
+    </main>
   );
 }
 

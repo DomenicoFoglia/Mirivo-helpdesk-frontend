@@ -64,7 +64,7 @@ function InviteRegister() {
                 <div className="login-blob-2" />
                 <div className="login-card">
                     <div className="login-logo">M</div>
-                    <h2>{t('auth.invite_not_found_title')}</h2>
+                    <h1>{t('auth.invite_not_found_title')}</h1>
                     <p>{t('auth.invite_not_found_desc')}</p>
                     <Link to="/login" className="invite-back-link">
                         {t('auth.invite_back_to_login')}
@@ -86,7 +86,7 @@ function InviteRegister() {
                 <div className="login-blob-2" />
                 <div className="login-card">
                     <div className="login-logo">M</div>
-                    <h2>{t('auth.invite_already_logged_title')}</h2>
+                    <h1>{t('auth.invite_already_logged_title')}</h1>
                     <p>
                         <Trans
                             i18nKey="auth.invite_already_logged_desc"
@@ -156,12 +156,12 @@ function InviteRegister() {
 
     // --- Stato: ready, mostra header + form ---
     return (
-        <div className="login-page">
+        <main className="login-page">
             <div className="login-blob-1" />
             <div className="login-blob-2" />
             <div className="login-card register-card">
                 <img src="/mirivo-logo-180.webp" alt="Mirivo" className="login-logo-img" />
-                <h2>{t('auth.invite_welcome_title')}</h2>
+                <h1>{t('auth.invite_welcome_title')}</h1>
                 <p className="invite-intro">
                     <Trans
                         i18nKey="auth.invite_intro"
@@ -247,7 +247,7 @@ function InviteRegister() {
                     </button>
                 </form>
             </div>
-        </div>
+        </main>
     )
 }
 
