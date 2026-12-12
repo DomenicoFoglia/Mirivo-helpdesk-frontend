@@ -6,6 +6,9 @@ import it from './locales/it.json'
 import en from './locales/en.json'
 
 i18n
+    .on('languageChanged', () => {
+        document.documentElement.lang = i18n.resolvedLanguage ?? 'it'
+    })
     .use(LanguageDetector)
     .use(initReactI18next)
     .init({
