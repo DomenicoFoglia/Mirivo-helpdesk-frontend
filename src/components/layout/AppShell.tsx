@@ -3,10 +3,11 @@ import './AppShell.css'
 import Topbar from './Topbar'
 import Sidebar from './Sidebar'
 import type { NavItem } from "../../types"
-import { useEffect, useState } from "react"
+import { Suspense, useEffect, useState } from "react"
 import useAuthStore from "../../store/authStore"
 import { ticketListApi, availableTicketListApi, escalatedAvailableApi } from "../../api/tickets"
 import Chatbot from "../Chatbot/Chatbot"
+import Spinner from "../Spinner"
 
 
 function AppShell({ navItems }: { navItems: NavItem[] }) {
@@ -88,7 +89,11 @@ function AppShell({ navItems }: { navItems: NavItem[] }) {
             {drawerOpen && <div className="drawer-backdrop" onClick={() => setDrawerOpen(false)} />}
             <div className="body">
                 <Sidebar navItems={navWithBadge} drawerOpen={drawerOpen} onClose={() => setDrawerOpen(false)}/>
-                <main><Outlet /></main>
+                <main>
+                    <Suspense fallback={<Spinner />}>
+                        <Outlet />
+                    </Suspense>
+                </main>
                 {user?.role === 'user' && <Chatbot />}
             </div>
         </div>
