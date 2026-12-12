@@ -8,7 +8,7 @@
     --accent-muted: rgb(250, 238, 218);
     --text-primary: rgb(44, 44, 42);
     --text-secondary: rgb(120, 80, 20);
-    --text-muted: rgb(160, 120, 60);
+    --text-muted: rgb(139, 104, 52);
     --text-hint: rgb(200, 170, 110);
 }
 
@@ -47,7 +47,7 @@
     --accent-muted: rgb(46, 26, 8);
     --text-primary: rgb(237, 224, 212);
     --text-secondary: rgb(208, 176, 144);
-    --text-muted: rgb(144, 96, 64);
+    --text-muted: rgb(162, 121, 95);
     --text-hint: rgb(74, 48, 32);
 }
 
@@ -60,7 +60,7 @@
     --accent-muted: rgb(30, 32, 40);
     --text-primary: rgb(224, 226, 232);
     --text-secondary: rgb(192, 196, 208);
-    --text-muted: rgb(112, 112, 128);
+    --text-muted: rgb(132, 132, 146);
     --text-hint: rgb(64, 64, 80);
 }
 
@@ -73,7 +73,7 @@
     --accent-muted: rgb(42, 20, 20);
     --text-primary: rgb(237, 224, 224);
     --text-secondary: rgb(208, 144, 144);
-    --text-muted: rgb(144, 96, 96);
+    --text-muted: rgb(160, 118, 118);
     --text-hint: rgb(74, 48, 48);
 }
 
@@ -86,7 +86,7 @@
     --accent-muted: rgb(30, 16, 48);
     --text-primary: rgb(232, 224, 240);
     --text-secondary: rgb(192, 168, 240);
-    --text-muted: rgb(128, 96, 144);
+    --text-muted: rgb(145, 117, 158);
     --text-hint: rgb(64, 40, 80);
 }
 
@@ -99,7 +99,7 @@
     --accent-muted: rgb(219, 234, 254);
     --text-primary: rgb(15, 23, 42);
     --text-secondary: rgb(51, 65, 85);
-    --text-muted: rgb(100, 116, 139);
+    --text-muted: rgb(95, 110, 132);
     --text-hint: rgb(148, 163, 184);
 }
 
