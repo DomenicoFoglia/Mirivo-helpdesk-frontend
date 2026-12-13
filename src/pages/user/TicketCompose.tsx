@@ -45,18 +45,27 @@ function TicketCompose(){
     }, [expanded]);
 
     // Precompilazione da suggerimento Mira (chatbot)
+    // Il suggerimento arriva con la navigazione. Se l'utente è già sulla dashboard il componente
+    // resta montato, quindi lo si riconosce dalla location.key nuova e si aggiorna lo stato
+    // durante il render (pattern "adjusting state when a prop changes" della documentazione React)
+    const suggestion = (location.state as { ticketSuggestion?: TicketSuggestion } | null)?.ticketSuggestion;
+    const [ handledKey, setHandledKey ] = useState<string | null>(null);
+    if (suggestion && location.key !== handledKey) {
+        setHandledKey(location.key);
+        setTitle(suggestion.title);
+        if (suggestion.category_id !== null) {
+            setCategoryId(suggestion.category_id);
+        }
+        setExpanded(true);
+    }
+
+    // Pulisce lo state della history per evitare ri-trigger su ritorni successivi alla dashboard.
+    // Questo resta un effetto: parla con il router, non con lo stato del componente
     useEffect(() => {
-        const state = location.state as { ticketSuggestion?: TicketSuggestion } | null;
-        if (state?.ticketSuggestion) {
-            setTitle(state.ticketSuggestion.title);
-            if (state.ticketSuggestion.category_id !== null) {
-                setCategoryId(state.ticketSuggestion.category_id);
-            }
-            setExpanded(true);
-            // Pulisce lo state per evitare ri-trigger su torni successivi alla dashboard
+        if (suggestion) {
             navigate(location.pathname, { replace: true, state: null });
         }
-    }, [location.state, location.pathname, navigate]);
+    }, [suggestion, location.pathname, navigate]);
 
     const resetForm = () =>{
         setTitle('');

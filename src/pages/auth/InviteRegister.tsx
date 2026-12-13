@@ -21,7 +21,7 @@ function InviteRegister() {
     const navigate = useNavigate()
     const { user, logout, login } = useAuthStore()
 
-    const [page, setPage] = useState<PageState>({ kind: 'loading' })
+    const [fetched, setFetched] = useState<PageState>({ kind: 'loading' })
     const [confirmedLogout, setConfirmedLogout] = useState(false)
 
     // Form state (useremo allo Step D)
@@ -33,14 +33,14 @@ function InviteRegister() {
     const [errors, setErrors] = useState<Record<string, string>>({})
 
     useEffect(() => {
-        if (!token) {
-            setPage({ kind: 'notFound' })
-            return
-        }
+        if (!token) return
         getInvitationByTokenApi(token)
-            .then((info) => setPage({ kind: 'ready', info }))
-            .catch(() => setPage({ kind: 'notFound' }))
+            .then((info) => setFetched({ kind: 'ready', info }))
+            .catch(() => setFetched({ kind: 'notFound' }))
     }, [token])
+
+    // Senza token non c'è niente da chiedere al server: lo stato si deriva durante il render
+    const page: PageState = token ? fetched : { kind: 'notFound' }
 
     // --- Stato: loading ---
     if (page.kind === 'loading') {
@@ -135,7 +135,7 @@ function InviteRegister() {
             if (handleRateLimit(error)) return;
             
             if (axios.isAxiosError(error) && error.response?.status === 404) {
-                setPage({ kind: 'notFound' });
+                setFetched({ kind: 'notFound' });
                 return;
             }
             
