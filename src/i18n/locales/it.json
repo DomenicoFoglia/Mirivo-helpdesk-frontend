@@ -64,6 +64,20 @@
         "demo_admin": "Admin",
         "demo_agent_l2": "Tecnico L2",
         "demo_agent_l1": "Tecnico L1",
-        "demo_user": "Utente"
+        "demo_user": "Utente",
+        "login_wrong_credentials": "Credenziali sbagliate",
+        "register_failed": "Registrazione fallita",
+        "generic_error": "Si è verificato un errore. Riprova."
+    },
+        "not_found": {
+        "title": "Pagina non trovata",
+        "message": "La risorsa che stai cercando non esiste o non hai i permessi per accedervi.",
+        "back": "Torna indietro",
+        "dashboard": "Vai alla dashboard"
+    },
+    "error_boundary": {
+        "title": "Qualcosa è andato storto",
+        "message": "Ricarica la pagina. Se nel frattempo è uscita una nuova versione di Mirivo, il ricaricamento la scarica.",
+        "reload": "Ricarica"
     }
 }

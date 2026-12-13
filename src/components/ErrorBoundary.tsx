@@ -1,5 +1,6 @@
 import { Component, type ErrorInfo, type ReactNode } from "react"
 import "./ErrorBoundary.css"
+import { useTranslation } from "react-i18next"
 
 interface Props {
     children: ReactNode
@@ -8,6 +9,26 @@ interface Props {
 interface State {
     hasError: boolean
 }
+
+// Il messaggio sta in un componente a funzione: una classe non puo' usare useTranslation
+function ErrorFallback() {
+    const { t } = useTranslation()
+
+    return (
+        <div className="error-boundary" role="alert">
+            <h2 className="error-boundary-title">{t("error_boundary.title")}</h2>
+            <p className="error-boundary-message">{t("error_boundary.message")}</p>
+            <button
+                type="button"
+                className="error-boundary-btn"
+                onClick={() => window.location.reload()}
+            >
+                {t("error_boundary.reload")}
+            </button>
+        </div>
+    )
+}
+
 
 // Rete di sicurezza: se un componente figlio va in errore mentre React lo disegna
 // (o se il file di una pagina lazy non si scarica, es. dopo un deploy),
@@ -29,22 +50,7 @@ class ErrorBoundary extends Component<Props, State> {
     render() {
         if (!this.state.hasError) return this.props.children
 
-        return (
-            <div className="error-boundary" role="alert">
-                <h2 className="error-boundary-title">Qualcosa è andato storto</h2>
-                <p className="error-boundary-message">
-                    Ricarica la pagina. Se nel frattempo è uscita una nuova versione di Mirivo,
-                    il ricaricamento la scarica.
-                </p>
-                <button
-                    type="button"
-                    className="error-boundary-btn"
-                    onClick={() => window.location.reload()}
-                >
-                    Ricarica
-                </button>
-            </div>
-        )
+        return <ErrorFallback />
     }
 }
 

@@ -33,7 +33,7 @@ function Login() {
             navigate(`/${user.role}/dashboard`);
         } catch (error) {
             if (handleRateLimit(error)) return;
-            toast.error('Credenziali sbagliate');
+            toast.error(t('auth.login_wrong_credentials'));
         }
     }
 

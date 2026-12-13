@@ -147,7 +147,7 @@ function InviteRegister() {
                 return;
             }
             
-            toast.error('Registrazione fallita');
+            toast.error(t('auth.register_failed'));
         } finally {
             setIsSubmitting(false)
         }

@@ -39,7 +39,7 @@ function ForgotPassword() {
         }
         
         console.error(error);
-        toast.error('Si è verificato un errore. Riprova.');
+        toast.error(t('auth.generic_error'));
     } finally {
         setSubmitting(false);
     }

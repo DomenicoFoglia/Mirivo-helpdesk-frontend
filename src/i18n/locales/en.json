@@ -64,6 +64,20 @@
         "demo_admin": "Admin",
         "demo_agent_l2": "Agent L2",
         "demo_agent_l1": "Agent L1",
-        "demo_user": "User"
+        "demo_user": "User",
+        "login_wrong_credentials": "Wrong credentials",
+        "register_failed": "Registration failed",
+        "generic_error": "Something went wrong. Please try again."
+    },
+        "not_found": {
+        "title": "Page not found",
+        "message": "The resource you're looking for doesn't exist or you don't have permission to access it.",
+        "back": "Go back",
+        "dashboard": "Go to dashboard"
+    },
+    "error_boundary": {
+        "title": "Something went wrong",
+        "message": "Reload the page. If a new version of Mirivo has been released in the meantime, reloading will download it.",
+        "reload": "Reload"
     }
 }
