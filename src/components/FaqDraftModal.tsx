@@ -5,6 +5,7 @@ import toast from 'react-hot-toast';
 import type { Category } from '../types';
 import { draftFaqFromTicketApi, createFaqApi, type FaqDraftResponse } from '../api/faqs';
 import './FaqDraftModal.css';
+import axios from 'axios';
 
 interface Props {
     isOpen: boolean;
@@ -50,15 +51,15 @@ function FaqDraftModal({ isOpen, ticketId, categories, onClose }: Props) {
                 category_id: result.suggested_category_id,
             });
             setPhase('form');
-        } catch (err: any) {
-            const msg = err.response?.data?.message ?? 'Errore durante la generazione della bozza';
+        } catch (err) {
+            const msg = (axios.isAxiosError(err) && err.response?.data?.message) || 'Errore durante la generazione della bozza';
             toast.error(msg);
         } finally {
             setGenerating(false);
         }
     };
 
-    const handlePublish = async () => {
+        const handlePublish = async () => {
         setErrors({});
         setSaving(true);
         try {
@@ -66,8 +67,8 @@ function FaqDraftModal({ isOpen, ticketId, categories, onClose }: Props) {
             toast.success('FAQ pubblicata');
             handleClose();
             navigate('/admin/faqs');
-        } catch (err: any) {
-            if (err.response?.status === 422 && err.response.data.errors) {
+        } catch (err) {
+            if (axios.isAxiosError(err) && err.response?.status === 422 && err.response.data.errors) {
                 const apiErrors = err.response.data.errors;
                 const newErrors: Record<string, string> = {};
                 Object.keys(apiErrors).forEach(k => {

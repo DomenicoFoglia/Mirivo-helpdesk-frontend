@@ -9,6 +9,7 @@ import Spinner from '../../components/Spinner'
 import ConfirmModal from '../../components/ConfirmModal'
 import './AdminFaqs.css'
 import useAuthStore from '../../store/authStore'
+import axios from 'axios'
 
 function AdminFaqs() {
     const [faqs, setFaqs] = useState<Faq[]>([])
@@ -123,8 +124,8 @@ function AdminFaqs() {
             }
             setModal(null)
             setSelectedFaq(null)
-        } catch (err: any) {
-            if (err.response?.status === 422 && err.response.data.errors) {
+        } catch (err) {
+            if (axios.isAxiosError(err) && err.response?.status === 422 && err.response.data.errors) {
                 const apiErrors = err.response.data.errors
                 const newErrors: typeof errors = {}
                 Object.keys(apiErrors).forEach(key => {
