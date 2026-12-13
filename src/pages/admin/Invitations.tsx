@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 import type { Invitation } from "../../types";
 import { createInvitationApi, deleteInvitationApi, invitationListApi } from "../../api/invitations";
 import toast from "react-hot-toast";
@@ -23,25 +23,31 @@ function Invitations(){
     const [ busy, setBusy ] = useState(false);
 
 
-    const fetchInvitations = useCallback(async () => {
-            // setLoading(true);
+    // Incrementato dopo creazione ed eliminazione per far ripartire il caricamento
+    const [ reloadKey, setReloadKey ] = useState(0);
+
+    useEffect(() => {
+        let cancelled = false;
+
+        const fetchInvitations = async () => {
             try{
                 const res = await invitationListApi(currentPage);
+                if (cancelled) return;
                 setInvitations(res.data);
                 setLastPage(res.last_page);
                 setTotal(res.total);
-                // setCurrentPage(res.current_page);
             }
             catch{
-                toast.error("Errore nel caricamento degli inviti");
+                if (!cancelled) toast.error("Errore nel caricamento degli inviti");
             }finally{
-                setLoading(false);
+                if (!cancelled) setLoading(false);
             }
-        }, [currentPage]);
-
-    useEffect(() => {
+        };
         fetchInvitations();
-    },[fetchInvitations]);
+
+        // Se cambia pagina prima che arrivi la risposta, la risposta vecchia viene ignorata
+        return () => { cancelled = true; };
+    }, [currentPage, reloadKey]);
 
     const handleCreate = async () =>{
         if(!email.trim() || busy === true) return;
@@ -51,7 +57,7 @@ function Invitations(){
         try{
             await createInvitationApi(email.trim(), role);
             
-            await fetchInvitations();
+            setReloadKey(k => k + 1);
             setEmail('');
             toast.success('Invito creato con successo');
         }catch{
@@ -73,7 +79,7 @@ function Invitations(){
                             setBusy(true);
                             try {
                                 await deleteInvitationApi(id);
-                                await fetchInvitations();
+                                setReloadKey(k => k + 1);
                                 toast.success('Invito eliminato con successo');
                             } catch {
                                 toast.error("Errore nell'eliminazione dell invito");
