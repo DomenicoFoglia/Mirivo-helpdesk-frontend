@@ -6,6 +6,7 @@ import { escalatedAvailableApi, assignEscalatedApi } from "../../api/tickets";
 import toast from "react-hot-toast"
 import "./EscalatedTickets.css";
 import { useLastVisit } from "../../hooks/useLastVisit";
+import Spinner from "../../components/Spinner";
 
 
 function EscalatedTickets (){
@@ -82,7 +83,7 @@ function EscalatedTickets (){
                 <span>{tickets.length} ticket in attesa</span>
             </div>
 
-            {loading && <p className="escalated-tickets-loading">Caricamento...</p>}
+            {loading && <Spinner />}
 
             {!loading && tickets.length === 0 && (
                 <p className="escalated-tickets-empty">Nessun ticket scalato disponibile.</p>

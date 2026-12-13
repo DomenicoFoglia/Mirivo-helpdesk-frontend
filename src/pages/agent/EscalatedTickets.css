@@ -24,9 +24,8 @@
     color: var(--text-muted);
 }
 
-/* STATI VUOTO E CARICAMENTO */
-.escalated-tickets-empty,
-.escalated-tickets-loading {
+/* STATO VUOTO */
+.escalated-tickets-empty {
     color: var(--text-muted);
     font-size: 0.9rem;
     padding: 40px 0;
