@@ -24,7 +24,6 @@ function InviteRegister() {
     const [fetched, setFetched] = useState<PageState>({ kind: 'loading' })
     const [confirmedLogout, setConfirmedLogout] = useState(false)
 
-    // Form state (useremo allo Step D)
     const [name, setName] = useState('')
     const [surname, setSurname] = useState('')
     const [password, setPassword] = useState('')
@@ -42,35 +41,35 @@ function InviteRegister() {
     // Senza token non c'è niente da chiedere al server: lo stato si deriva durante il render
     const page: PageState = token ? fetched : { kind: 'notFound' }
 
-    // --- Stato: loading ---
+    // --- Stato loading ---
     if (page.kind === 'loading') {
         return (
-            <div className="login-page">
+            <main className="login-page">
                 <div className="login-blob-1" />
                 <div className="login-blob-2" />
                 <div className="login-card">
-                    <div className="login-logo">M</div>
+                    <img src="/mirivo-logo-180.webp" alt="Mirivo" className="login-logo-img" />
                     <p>{t('auth.invite_loading')}</p>
                 </div>
-            </div>
+            </main>
         )
     }
 
-    // --- Stato: notFound ---
+    // --- Stato notFound ---
     if (page.kind === 'notFound') {
         return (
-            <div className="login-page">
+            <main className="login-page">
                 <div className="login-blob-1" />
                 <div className="login-blob-2" />
                 <div className="login-card">
-                    <div className="login-logo">M</div>
+                    <img src="/mirivo-logo-180.webp" alt="Mirivo" className="login-logo-img" />
                     <h1>{t('auth.invite_not_found_title')}</h1>
                     <p>{t('auth.invite_not_found_desc')}</p>
                     <Link to="/login" className="invite-back-link">
                         {t('auth.invite_back_to_login')}
                     </Link>
                 </div>
-            </div>
+            </main>
         )
     }
 
@@ -78,14 +77,14 @@ function InviteRegister() {
     const { info } = page
     const showWarning = user !== null && !confirmedLogout
 
-    // --- Stato: utente gia' loggato, mostra warning ---
+    // --- Stato utente gia' loggato, mostra warning ---
     if (showWarning) {
         return (
-            <div className="login-page">
+            <main className="login-page">
                 <div className="login-blob-1" />
                 <div className="login-blob-2" />
                 <div className="login-card">
-                    <div className="login-logo">M</div>
+                    <img src="/mirivo-logo-180.webp" alt="Mirivo" className="login-logo-img" />
                     <h1>{t('auth.invite_already_logged_title')}</h1>
                     <p>
                         <Trans
@@ -112,7 +111,7 @@ function InviteRegister() {
                         </button>
                     </div>
                 </div>
-            </div>
+            </main>
         )
     }
 
@@ -174,7 +173,6 @@ function InviteRegister() {
                 </p>
                 <p className="invite-subtitle">{t('auth.invite_complete_subtitle')}</p>
 
-                {/* TODO Step D: form */}
                 <form className="login-form login-form-grid" onSubmit={handleSubmit}>
                     <div>
                         <div className="login-input-wrapper">
