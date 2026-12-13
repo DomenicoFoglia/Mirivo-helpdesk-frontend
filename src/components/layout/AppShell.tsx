@@ -8,6 +8,7 @@ import useAuthStore from "../../store/authStore"
 import { ticketListApi, availableTicketListApi, escalatedAvailableApi } from "../../api/tickets"
 import Chatbot from "../Chatbot/Chatbot"
 import Spinner from "../Spinner"
+import ErrorBoundary from "../ErrorBoundary"
 
 
 function AppShell({ navItems }: { navItems: NavItem[] }) {
@@ -90,9 +91,12 @@ function AppShell({ navItems }: { navItems: NavItem[] }) {
             <div className="body">
                 <Sidebar navItems={navWithBadge} drawerOpen={drawerOpen} onClose={() => setDrawerOpen(false)}/>
                 <main>
-                    <Suspense fallback={<Spinner />}>
-                        <Outlet />
-                    </Suspense>
+                    {/* key: cambiando pagina il boundary riparte da zero e "dimentica" l'errore */}
+                    <ErrorBoundary key={location.pathname}>
+                        <Suspense fallback={<Spinner />}>
+                            <Outlet />
+                        </Suspense>
+                    </ErrorBoundary>
                 </main>
                 {user?.role === 'user' && <Chatbot />}
             </div>
