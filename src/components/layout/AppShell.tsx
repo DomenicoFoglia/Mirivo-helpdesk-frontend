@@ -30,7 +30,7 @@ function AppShell({ navItems }: { navItems: NavItem[] }) {
                     const res = await ticketListApi('admin', { status: 'open'});
                     setOpenCount(res.total);
                 }catch{
-                    
+                    // Badge non essenziale, se la chiamata fallisce resta a 0
                 }
             } 
             fetchOpenTickets(); 
@@ -40,7 +40,7 @@ function AppShell({ navItems }: { navItems: NavItem[] }) {
                     const res = await availableTicketListApi();
                     setAvailableCount(res.total);
                 }catch{
-
+                    // Badge non essenziale, se la chiamata fallisce resta a 0
                 }
             }
             fetchAvailableTickets();
@@ -50,7 +50,7 @@ function AppShell({ navItems }: { navItems: NavItem[] }) {
                         const res = await escalatedAvailableApi('agent');
                         setEscalatedCount(res.total);
                     }catch{
-
+                        // Badge non essenziale, se la chiamata fallisce resta a 0
                     }
                 }
                 fetchEscalatedTickets();

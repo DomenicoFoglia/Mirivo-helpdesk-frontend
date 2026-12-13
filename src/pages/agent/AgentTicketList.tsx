@@ -54,7 +54,7 @@ function AgentTicketList(){
                 const res = await categoriesApi('agent');
                 setCategories(res);
             }catch{
-                
+                // Filtro non essenziale, se le categorie non arrivano, la select resta vuota e la lista funziona lo stesso
             }
         }
         fetchCategories();

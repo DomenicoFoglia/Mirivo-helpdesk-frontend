@@ -2,7 +2,7 @@ import type { NavItem } from "../../types"
 import { useNavigate, NavLink } from "react-router-dom"
 import './Sidebar.css'
 
-function Sidebar({ navItems, drawerOpen, onClose: _onClose }: { navItems: NavItem[]; drawerOpen: boolean; onClose: () => void }) {
+function Sidebar({ navItems, drawerOpen, onClose }: { navItems: NavItem[]; drawerOpen: boolean; onClose: () => void }) {
     const navigate = useNavigate()
 
     return (
@@ -18,7 +18,7 @@ function Sidebar({ navItems, drawerOpen, onClose: _onClose }: { navItems: NavIte
                     const Icon = item.icon
                     return (
                         <div key={index}>
-                            <NavLink to={item.path} end className={({isActive}) => isActive ? "nav-item active" : "nav-item"} data-tooltip={item.text}>
+                            <NavLink to={item.path} end className={({isActive}) => isActive ? "nav-item active" : "nav-item"} data-tooltip={item.text} onClick={onClose}>
                                 <Icon size={18} />
                                 {item.text}
                                 {!!item.badge && <span className="badge-count">{item.badge}</span>}
@@ -31,7 +31,7 @@ function Sidebar({ navItems, drawerOpen, onClose: _onClose }: { navItems: NavIte
                             {item.children && (
                                 <div className="nav-sub">
                                     {item.children.map((child, childIndex) => (
-                                        <div key={childIndex} className="nav-item" onClick={() => navigate(child.path)}>
+                                        <div key={childIndex} className="nav-item" onClick={() => { navigate(child.path); onClose() }}>
                                             {child.text}
                                         </div>
                                     ))}
