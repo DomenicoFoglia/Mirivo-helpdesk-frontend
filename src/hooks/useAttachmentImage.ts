@@ -5,13 +5,12 @@ export function useAttachmentImage(attachmentId: number, mimeType: string) {
     const [url, setUrl] = useState<string | null>(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(false);
+    // a ogni render. Per i file che non sono immagini non c'è niente da caricare
+    const isImage = mimeType.startsWith('image/');
 
     useEffect(() => {
         // Solo per immagini
-        if (!mimeType.startsWith('image/')) {
-            setLoading(false);
-            return;
-        }
+        if (!isImage) return;
 
         let objectUrl: string | null = null;
         let cancelled = false;
@@ -39,7 +38,7 @@ export function useAttachmentImage(attachmentId: number, mimeType: string) {
             cancelled = true;
             if (objectUrl) URL.revokeObjectURL(objectUrl);
         };
-    }, [attachmentId, mimeType]);
+    }, [attachmentId, isImage]);
 
-    return { url, loading, error };
+    return { url, loading: isImage && loading, error };
 }

@@ -12,7 +12,7 @@ import Spinner from "../../components/Spinner";
 function EscalatedTickets (){
 
     const [ tickets, setTickets ] = useState<Ticket[]>([]);
-    const [ loading, setLoading ] = useState(false);
+    const [ loading, setLoading ] = useState(true);
     // Stato per il loading del bottone 'Prendi in carico'
     const [ assigning, setAssigning ] = useState<Set<number>>(new Set());
 
@@ -33,7 +33,7 @@ function EscalatedTickets (){
             }
         }
         fetchData();
-    }, []);
+    }, [user?.role]);
 
     const handleAssign = async (id: number) => {
         if(assigning.has(id))
