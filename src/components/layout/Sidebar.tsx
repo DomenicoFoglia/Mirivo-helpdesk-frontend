@@ -21,7 +21,7 @@ function Sidebar({ navItems, drawerOpen, onClose: _onClose }: { navItems: NavIte
                             <NavLink to={item.path} end className={({isActive}) => isActive ? "nav-item active" : "nav-item"} data-tooltip={item.text}>
                                 <Icon size={18} />
                                 {item.text}
-                                {item.badge && <span className="badge-count">{item.badge}</span>}
+                                {!!item.badge && <span className="badge-count">{item.badge}</span>}
                             </NavLink>
                             {/* <div className="nav-item" onClick={() => navigate(item.path)}>
                                 <Icon size={18} />
