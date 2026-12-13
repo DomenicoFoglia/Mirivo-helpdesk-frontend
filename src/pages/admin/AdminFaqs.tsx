@@ -50,35 +50,29 @@ function AdminFaqs() {
         fetchData()
     }, [user])
 
-    // Hash reader: se l'URL contiene #faq-N, espandi la FAQ N + scroll + highlight.
-    // Dipende da `faqs` per aspettare il fetch (altrimenti getElementById non trova nulla).
+    // Hash reader: se l'URL contiene #faq-N, espandi ed evidenzia la FAQ N.
+    // Si fa durante il render, una volta sola per hash, e solo quando le FAQ sono arrivate
+    // (prima la lista non è nel DOM). handledHash evita che si riattivi a ogni render.
+    const hashId = location.hash.startsWith('#faq-') ? Number(location.hash.replace('#faq-', '')) : NaN
+    const [handledHash, setHandledHash] = useState<string | null>(null)
+    if (!isNaN(hashId) && faqs.length > 0 && location.hash !== handledHash) {
+        setHandledHash(location.hash)
+        setExpandedId(hashId)
+        setHighlightedId(hashId)
+    }
+
+    // Scroll e spegnimento dell'highlight: lavoro sul DOM e timer, quindi restano un effetto.
+    // L'effetto parte dopo che React ha già disegnato l'espansione: non serve più il ritardo di 50 ms.
     useEffect(() => {
-        if (faqs.length === 0) return
-        if (!location.hash.startsWith('#faq-')) return
+        if (highlightedId === null) return
 
-        const id = Number(location.hash.replace('#faq-', ''))
-        if (isNaN(id)) return
-
-        setExpandedId(id)
-        setHighlightedId(id)
-
-        // Piccolo delay per far renderizzare l'espansione prima dello scroll,
-        // altrimenti scrolla alla posizione pre-espansione.
-        const scrollTimer = setTimeout(() => {
-            const el = document.getElementById(`faq-${id}`)
-            el?.scrollIntoView({ behavior: 'smooth', block: 'center' })
-        }, 50)
+        document.getElementById(`faq-${highlightedId}`)
+            ?.scrollIntoView({ behavior: 'smooth', block: 'center' })
 
         // Rimuove solo l'highlight dopo 2s, l'espansione resta.
-        const highlightTimer = setTimeout(() => {
-            setHighlightedId(null)
-        }, 2000)
-
-        return () => {
-            clearTimeout(scrollTimer)
-            clearTimeout(highlightTimer)
-        }
-    }, [faqs, location.hash])
+        const highlightTimer = setTimeout(() => setHighlightedId(null), 2000)
+        return () => clearTimeout(highlightTimer)
+    }, [highlightedId])
 
     const handleToggleExpand = (id: number) => {
         setExpandedId(current => current === id ? null : id)
